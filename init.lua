@@ -166,5 +166,9 @@ vim.api.nvim_create_autocmd("VimEnter", {
 	callback = function()
 		-- vim.cmd("NvimTreeOpen")
 		vim.cmd("lua require('nvim-tree.api').tree.toggle(false, true)")
+
+		if vim.api.nvim_buf_get_name(0) == "" then
+			vim.cmd("NvimTreeFocus")
+		end
 	end,
 }) -- TODO focus on tree buffer if opening empty buffer
