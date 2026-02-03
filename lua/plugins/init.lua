@@ -75,7 +75,8 @@ return {
 
 						return MiniStatusline.combine_groups({
 							{ hl = mode_hl,                 strings = { mode } },
-							{ hl = 'MiniStatuslineDevinfo', strings = { git, diff, diagnostics, lsp } },
+							-- { hl = 'MiniStatuslineDevinfo', strings = { git, diff, diagnostics, lsp } },
+							{ hl = 'MiniStatuslineDevinfo', strings = { git, diff, diagnostics } }, -- do I need LSP info?
 							'%<', -- Mark general truncate point
 							{ hl = 'MiniStatuslineFilename', strings = { filename } },
 							'%=', -- End left alignment
