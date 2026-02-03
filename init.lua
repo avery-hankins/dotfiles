@@ -106,6 +106,7 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.b.surround_36 = "$\r$"
 		-- % = 37 in ASCII
 		vim.b.surround_37 = "$ \r $"
+		vim.g.augment_disable_completions = true
 	end
 })
 
