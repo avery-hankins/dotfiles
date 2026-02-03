@@ -29,8 +29,10 @@ return {
 	{
 		'nvim-mini/mini.statusline',
 		version = false,
-		deps = { 'nvim-mini/mini.git', 'nvim-mini/mini.diff' },
+		dependencies = { 'nvim-mini/mini-git', 'nvim-mini/mini.diff' },
 		config = function()
+			require("mini.git").setup()
+			require("mini.diff").setup()
 			require("mini.statusline").setup()
 
 			MiniStatusline.setup({
