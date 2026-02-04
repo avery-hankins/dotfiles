@@ -27,6 +27,12 @@ return {
 		end,
 	},
 	{
+		"nvim-mini/mini.notify",
+		config = function()
+			require("mini.notify").setup()
+		end,
+	},
+	{
 		'nvim-mini/mini.statusline',
 		version = false,
 		dependencies = { 'nvim-mini/mini-git', 'nvim-mini/mini.diff' },
@@ -77,9 +83,9 @@ return {
 							{ hl = mode_hl,                 strings = { mode } },
 							-- { hl = 'MiniStatuslineDevinfo', strings = { git, diff, diagnostics, lsp } },
 							{ hl = 'MiniStatuslineDevinfo', strings = { git, diff, diagnostics } }, -- do I need LSP info?
-							'%<', -- Mark general truncate point
+							'%<',                                                            -- Mark general truncate point
 							{ hl = 'MiniStatuslineFilename', strings = { filename } },
-							'%=', -- End left alignment
+							'%=',                                                            -- End left alignment
 							{ hl = 'MiniStatuslineFileinfo', strings = { fileinfo } },
 							{ hl = mode_hl,                  strings = { search, location } },
 						})

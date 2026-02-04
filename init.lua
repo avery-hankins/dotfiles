@@ -14,10 +14,11 @@ vim.o.splitbelow = true -- ^
 -- TODO: autofill surrounders, typing one $ does both
 -- TODO: typst shortuct for mat(delim: "[")
 -- TODO: git dotfiles
--- TODO: show git line-by-line status in file?
---
+
 -- TODO: try out: opencode, droid, auggie, codex (can I even get this?)
 -- TODO: configure Claude code more fully
+
+vim.fn.serverstart('/tmp/nvim-agent.sock')
 
 vim.g.augment_workspace_folders = { '~/Documents/random_programs/pvc_lastfm', '~/Documents/BoilerMap' }
 
@@ -43,6 +44,8 @@ wk.add({
 	{ "<leader>m", group = "Make" } -- better name?
 })
 
+map('t', '<ESC>', '<C-\\><C-N>', { desc = "Escape terminal" })
+
 -- Run/Execute Commands --
 map('n', '<leader>rr', ':<C-r>:<CR>', { desc = "Rerun last command" })
 map('n', '<leader>rp', ':!uv run %:p<CR>', { desc = "Python script (uv)" })
@@ -64,8 +67,6 @@ map('n', '<leader>l', '<C-w>l', { desc = "Move Right" })
 
 -- Term. stuff --
 map('n', '<leader>tt', ':15 split<CR>:term<CR>a', { desc = "New Terminal" })
-map('n', '<leader>ta', ':vsplit<CR>:term<CR>aagentpicker && exit<CR>', { desc = "Agent Picker" })
-map('n', '<leader>tc', ':vsplit<CR>:term<CR>aagentpicker && exit<CR>', { desc = "Agent Picker" }) -- Alias
 
 -- Config Commands --
 -- TODO replace with better dotfiles support?
@@ -173,3 +174,64 @@ vim.api.nvim_create_autocmd("VimEnter", {
 		end
 	end,
 }) -- TODO focus on tree buffer if opening empty buffer
+
+--- agentpicker ---
+-- TODO multiple agents at once
+
+-- Store the buffer and window IDs
+local agentpicker_buf = nil
+local agentpicker_win = nil
+
+-- Function to check if a buffer is valid and loaded
+local function buf_is_valid(buf)
+	return buf and vim.api.nvim_buf_is_valid(buf) and vim.api.nvim_buf_is_loaded(buf)
+end
+
+-- Function to check if a window is valid
+local function win_is_valid(win)
+	return win and vim.api.nvim_win_is_valid(win)
+end
+
+-- Toggle function
+local function toggle_agentpicker()
+	-- Case b: Window exists and is open - close it
+	if win_is_valid(agentpicker_win) then
+		vim.api.nvim_win_close(agentpicker_win, true)
+		agentpicker_win = nil
+		return
+	end
+
+	-- Case c: Buffer exists but window is closed - restore it
+	if buf_is_valid(agentpicker_buf) then
+		-- Open the buffer in a split (adjust this to your preferred layout)
+		vim.cmd('vertical botright split')
+		agentpicker_win = vim.api.nvim_get_current_win()
+		vim.api.nvim_win_set_buf(agentpicker_win, agentpicker_buf)
+		vim.api.nvim_feedkeys("a", "n", true) -- go back into term mode
+		return
+	end
+
+	-- Case a: Nothing exists - create new terminal
+	vim.cmd('vertical botright split')
+	vim.cmd('term')
+	vim.api.nvim_feedkeys("aagentpicker && exit\n", "n", true)
+	agentpicker_buf = vim.api.nvim_get_current_buf()
+	agentpicker_win = vim.api.nvim_get_current_win()
+
+	-- Optional: set buffer-local options
+	vim.bo[agentpicker_buf].buflisted = false
+
+	-- Optional: auto-cleanup when buffer is deleted
+	vim.api.nvim_create_autocmd("BufDelete", {
+		buffer = agentpicker_buf,
+		once = true,
+		callback = function()
+			agentpicker_buf = nil
+			agentpicker_win = nil
+		end
+	})
+end
+
+-- Set up the keybinding
+vim.keymap.set('n', '<leader>ta', toggle_agentpicker, { desc = 'Toggle agent' })
+vim.keymap.set('n', '<leader>tc', toggle_agentpicker, { desc = 'Toggle agent' })
