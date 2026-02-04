@@ -18,8 +18,6 @@ vim.o.splitbelow = true -- ^
 -- TODO: try out: opencode, droid, auggie, codex (can I even get this?)
 -- TODO: configure Claude code more fully
 
-vim.fn.serverstart('/tmp/nvim-agent.sock')
-
 vim.g.augment_workspace_folders = { '~/Documents/random_programs/pvc_lastfm', '~/Documents/BoilerMap' }
 
 require("config.lazy")
