@@ -173,7 +173,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
 			vim.cmd("NvimTreeFocus")
 		end
 	end,
-}) -- TODO focus on tree buffer if opening empty buffer
+})
 
 --- agentpicker ---
 -- TODO multiple agents at once
