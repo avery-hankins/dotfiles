@@ -39,7 +39,8 @@ vim.g.mapleader = " "
 wk.add({
 	{ "<leader>r", group = "Run/Execute" }, -- group
 	{ "<leader>c", group = "Goto Config" },
-	{ "<leader>t", group = "Terminal" }
+	{ "<leader>t", group = "Terminal" },
+	{ "<leader>m", group = "Make" } -- better name?
 })
 
 -- Run/Execute Commands --
