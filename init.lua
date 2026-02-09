@@ -189,86 +189,86 @@ local function win_is_valid(win)
 	return win and vim.api.nvim_win_is_valid(win)
 end
 
--- Toggle function
-local function toggle_terminal()
+-- General toggle buffer function
+local function toggle_buf(buf_var, win_var, create_fn)
 	-- Case b: Window exists and is open - close it
-	if win_is_valid(terminal_win) then
-		vim.api.nvim_win_close(terminal_win, true)
-		terminal_win = nil
-		return
+	if win_is_valid(win_var) then
+		vim.api.nvim_win_close(win_var, true)
+		return nil, nil
 	end
 
 	-- Case c: Buffer exists but window is closed - restore it
-	if buf_is_valid(terminal_buf) then
-		-- Open the buffer in a split (adjust this to your preferred layout)
-		vim.cmd('15 split')
-		terminal_win = vim.api.nvim_get_current_win()
-		vim.api.nvim_win_set_buf(terminal_win, terminal_buf)
+	if buf_is_valid(buf_var) then
+		create_fn(buf_var)
+		local new_win = vim.api.nvim_get_current_win()
+		vim.api.nvim_win_set_buf(new_win, buf_var)
 		vim.api.nvim_feedkeys("a", "n", true) -- go back into term mode
-		return
+		return buf_var, new_win
 	end
 
-	-- Case a: Nothing exists - create new terminal
-	vim.cmd('15 split')
-	vim.cmd('term')
-	vim.api.nvim_feedkeys("a", "n", true)
-	terminal_buf = vim.api.nvim_get_current_buf()
-	terminal_win = vim.api.nvim_get_current_win()
+	-- Case a: Nothing exists - create new
+	local new_buf, new_win = create_fn(nil)
 
 	-- Optional: set buffer-local options
-	vim.bo[terminal_buf].buflisted = false
+	vim.bo[new_buf].buflisted = false
 
 	-- Optional: auto-cleanup when buffer is deleted
 	vim.api.nvim_create_autocmd("BufDelete", {
-		buffer = terminal_buf,
+		buffer = new_buf,
 		once = true,
 		callback = function()
-			terminal_buf = nil
-			terminal_win = nil
+			buf_var = nil
+			win_var = nil
 		end
 	})
+
+	return new_buf, new_win
+end
+
+-- Toggle function
+local function toggle_terminal()
+	local new_buf, new_win = toggle_buf(terminal_buf, terminal_win, function(existing_buf)
+		if existing_buf then
+			vim.cmd('15 split')
+			return existing_buf, nil
+		else
+			vim.cmd('15 split')
+			vim.cmd('term')
+			vim.api.nvim_feedkeys("a", "n", true)
+			local buf = vim.api.nvim_get_current_buf()
+			local win = vim.api.nvim_get_current_win()
+			return buf, win
+		end
+	end)
+
+	if new_buf then
+		terminal_buf = new_buf
+		terminal_win = new_win
+	end
 end
 
 map('n', '<leader>tt', toggle_terminal, { desc = "Toggle Terminal" })
 
 -- Toggle function
 local function toggle_agentpicker()
-	-- Case b: Window exists and is open - close it
-	if win_is_valid(agentpicker_win) then
-		vim.api.nvim_win_close(agentpicker_win, true)
-		agentpicker_win = nil
-		return
-	end
-
-	-- Case c: Buffer exists but window is closed - restore it
-	if buf_is_valid(agentpicker_buf) then
-		-- Open the buffer in a split (adjust this to your preferred layout)
-		vim.cmd('vertical botright split')
-		agentpicker_win = vim.api.nvim_get_current_win()
-		vim.api.nvim_win_set_buf(agentpicker_win, agentpicker_buf)
-		vim.api.nvim_feedkeys("a", "n", true) -- go back into term mode
-		return
-	end
-
-	-- Case a: Nothing exists - create new terminal
-	vim.cmd('vertical botright split')
-	vim.cmd('term')
-	vim.api.nvim_feedkeys("aagentpicker && exit\n", "n", true)
-	agentpicker_buf = vim.api.nvim_get_current_buf()
-	agentpicker_win = vim.api.nvim_get_current_win()
-
-	-- Optional: set buffer-local options
-	vim.bo[agentpicker_buf].buflisted = false
-
-	-- Optional: auto-cleanup when buffer is deleted
-	vim.api.nvim_create_autocmd("BufDelete", {
-		buffer = agentpicker_buf,
-		once = true,
-		callback = function()
-			agentpicker_buf = nil
-			agentpicker_win = nil
+	local new_buf, new_win = toggle_buf(agentpicker_buf, agentpicker_win, function(existing_buf)
+		if existing_buf then
+			vim.cmd('vertical botright split')
+			return existing_buf, nil
+		else
+			vim.cmd('vertical botright split')
+			vim.cmd('term')
+			vim.api.nvim_feedkeys("aagentpicker && exit\n", "n", true)
+			local buf = vim.api.nvim_get_current_buf()
+			local win = vim.api.nvim_get_current_win()
+			return buf, win
 		end
-	})
+	end)
+
+	if new_buf then
+		agentpicker_buf = new_buf
+		agentpicker_win = new_win
+	end
 end
 
 -- Set up the keybinding
