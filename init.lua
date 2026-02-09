@@ -18,8 +18,6 @@ vim.o.splitbelow = true -- ^
 -- TODO: try out: opencode, droid, auggie, codex (can I even get this?)
 -- TODO: configure Claude code more fully
 
-vim.fn.serverstart('/tmp/nvim-agent.sock')
-
 vim.g.augment_workspace_folders = { '~/Documents/random_programs/pvc_lastfm', '~/Documents/BoilerMap' }
 
 require("config.lazy")
@@ -66,7 +64,6 @@ map('n', '<leader>k', '<C-w>k', { desc = "Move Up" })
 map('n', '<leader>l', '<C-w>l', { desc = "Move Right" })
 
 -- Term. stuff --
-map('n', '<leader>tt', ':15 split<CR>:term<CR>a', { desc = "New Terminal" })
 
 -- Config Commands --
 -- TODO replace with better dotfiles support?
@@ -191,6 +188,48 @@ end
 local function win_is_valid(win)
 	return win and vim.api.nvim_win_is_valid(win)
 end
+
+-- Toggle function
+local function toggle_terminal()
+	-- Case b: Window exists and is open - close it
+	if win_is_valid(terminal_win) then
+		vim.api.nvim_win_close(terminal_win, true)
+		terminal_win = nil
+		return
+	end
+
+	-- Case c: Buffer exists but window is closed - restore it
+	if buf_is_valid(terminal_buf) then
+		-- Open the buffer in a split (adjust this to your preferred layout)
+		vim.cmd('15 split')
+		terminal_win = vim.api.nvim_get_current_win()
+		vim.api.nvim_win_set_buf(terminal_win, terminal_buf)
+		vim.api.nvim_feedkeys("a", "n", true) -- go back into term mode
+		return
+	end
+
+	-- Case a: Nothing exists - create new terminal
+	vim.cmd('15 split')
+	vim.cmd('term')
+	vim.api.nvim_feedkeys("a", "n", true)
+	terminal_buf = vim.api.nvim_get_current_buf()
+	terminal_win = vim.api.nvim_get_current_win()
+
+	-- Optional: set buffer-local options
+	vim.bo[terminal_buf].buflisted = false
+
+	-- Optional: auto-cleanup when buffer is deleted
+	vim.api.nvim_create_autocmd("BufDelete", {
+		buffer = terminal_buf,
+		once = true,
+		callback = function()
+			terminal_buf = nil
+			terminal_win = nil
+		end
+	})
+end
+
+map('n', '<leader>tt', toggle_terminal, { desc = "Toggle Terminal" })
 
 -- Toggle function
 local function toggle_agentpicker()
