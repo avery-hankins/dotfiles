@@ -16,7 +16,6 @@ return {
 		}
 	},
 	{ "challenger-deep-theme/vim", lazy = false },
-	{ "folke/neoconf.nvim",        cmd = "Neoconf" }, -- TODO figure out what to do with this?
 	{ "neovim/nvim-lspconfig" },
 	{ "williamboman/mason.nvim",   config = true },
 	{
