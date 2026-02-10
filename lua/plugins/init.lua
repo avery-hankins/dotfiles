@@ -20,7 +20,7 @@ return {
 	{ "neovim/nvim-lspconfig" },
 	{ "williamboman/mason.nvim",   config = true },
 	{
-		"echasnovski/mini.pick", -- should be repo account
+		"nvim-mini/mini.pick", -- should be repo account
 		config = function()
 			-- Configure mini.pick
 			require("mini.pick").setup()
@@ -276,12 +276,12 @@ return {
 			-- so just prepare for it now
 			vim.keymap.set("v", "<leader>9v", function()
 				_99.visual()
-			end)
+			end, { desc = "99: Visual selection" })
 
 			--- if you have a request you dont want to make any changes, just cancel it
 			vim.keymap.set("v", "<leader>9s", function()
 				_99.stop_all_requests()
-			end)
+			end, { desc = "99: Stop all requests" })
 		end,
 	},
 	-- { "sheerun/vim-polyglot" },

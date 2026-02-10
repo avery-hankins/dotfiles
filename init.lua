@@ -74,15 +74,17 @@ map('n', '<leader>cp', ':e /Users/averyhankins/.config/nvim/lua/plugins/init.lua
 map('n', '<leader>cf', ':e /Users/averyhankins/.config/fish/config.fish<CR>', { desc = "fish" })
 map('n', '<leader>cg', ':e /Users/averyhankins/.config/ghostty/config<CR>', { desc = "Ghostty" })
 map('n', '<leader>ce', ':e /Users/averyhankins/.config/eutils/preferences.json<CR>', { desc = "Ghostty" })
+map('n', '<leader>cj', ':e /Users/averyhankins/.config/jj/config.toml<CR>', { desc = "jj" })
 
 -- Misc. Commands --
 -- map('n', '<leader>o', ':update<CR> :source<CR>')
 map('n', '<leader>a', ':lua require(\'nvim-tree.api\').tree.toggle(false, true)<CR>', { desc = "Tree Toggle" })
 -- map('n', '<leader>z', ':NvimTreeFocus<CR>')
 map('n', '<leader>w', ':write<CR>')
-map('n', '<leader>q', ':NvimTreeClose<CR>:quit<CR>')
+map('n', '<leader><leader>', ':write<CR>')
+map('n', '<leader>q', ':NvimTreeClose<CR>:quit<CR>') -- TODO fancier on BufDelete function
 map('n', '<leader>Q', ':quit!<CR>')
-map('n', '<leader>s', ':e #<CR>')
+map('n', '<leader>s', ':e #<CR>', { desc = "go back" })
 
 map({ 'n', 'v', 'x' }, '<leader>y', '"+y<CR>', { desc = "Clipboard yank" })
 map({ 'n', 'v', 'x' }, '<leader>d', '"+d<CR>', { desc = "Clipbard delete" })
