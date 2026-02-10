@@ -177,10 +177,6 @@ vim.api.nvim_create_autocmd("VimEnter", {
 --- agentpicker ---
 -- TODO multiple agents at once
 
--- Store the buffer and window IDs
-local agentpicker_buf = nil
-local agentpicker_win = nil
-
 -- Function to check if a buffer is valid and loaded
 local function buf_is_valid(buf)
 	return buf and vim.api.nvim_buf_is_valid(buf) and vim.api.nvim_buf_is_loaded(buf)
@@ -227,7 +223,9 @@ local function toggle_buf(buf_var, win_var, create_fn)
 	return new_buf, new_win
 end
 
--- Toggle function
+local terminal_buf = nil
+local terminal_win = nil
+
 local function toggle_terminal()
 	local new_buf, new_win = toggle_buf(terminal_buf, terminal_win, function(existing_buf)
 		if existing_buf then
@@ -251,7 +249,9 @@ end
 
 map('n', '<leader>tt', toggle_terminal, { desc = "Toggle Terminal" })
 
--- Toggle function
+local agentpicker_buf = nil
+local agentpicker_win = nil
+
 local function toggle_agentpicker()
 	local new_buf, new_win = toggle_buf(agentpicker_buf, agentpicker_win, function(existing_buf)
 		if existing_buf then
@@ -273,6 +273,5 @@ local function toggle_agentpicker()
 	end
 end
 
--- Set up the keybinding
 vim.keymap.set('n', '<leader>ta', toggle_agentpicker, { desc = 'Toggle agent' })
 vim.keymap.set('n', '<leader>tc', toggle_agentpicker, { desc = 'Toggle agent' })
