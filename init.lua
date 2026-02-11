@@ -99,7 +99,6 @@ map('n', '<leader>ma', function() vim.g.augment_disable_completions = not vim.g.
 	{ desc = "Toggle Augment completions" })
 
 -- Enable surrounding with dollar signs for LaTeX and Typst.
--- Uses surround.vim. See ":h surround.txt" for details.
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "typst", "tex", "plaintex" },
 	callback = function()
@@ -107,6 +106,13 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.b.surround_36 = "$\r$"
 		-- % = 37 in ASCII
 		vim.b.surround_37 = "$ \r $"
+	end
+})
+
+-- disable augment completions
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "typst", "tex", "plaintex", "md", "markdown", "mdx" },
+	callback = function()
 		vim.g.augment_disable_completions = true
 	end
 })
