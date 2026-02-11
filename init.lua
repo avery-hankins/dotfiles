@@ -247,7 +247,32 @@ local function toggle_terminal()
 	end
 end
 
+local terminal2_buf = nil
+local terminal2_win = nil
+
+local function toggle_terminal_vert()
+	local new_buf, new_win = toggle_buf(terminal2_buf, terminal2_win, function(existing_buf)
+		if existing_buf then
+			vim.cmd('30 vsplit')
+			return existing_buf, nil
+		else
+			vim.cmd('30 vsplit')
+			vim.cmd('term')
+			vim.api.nvim_feedkeys("a", "n", true)
+			local buf = vim.api.nvim_get_current_buf()
+			local win = vim.api.nvim_get_current_win()
+			return buf, win
+		end
+	end)
+
+	if new_buf then
+		terminal2_buf = new_buf
+		terminal2_win = new_win
+	end
+end
+
 map('n', '<leader>tt', toggle_terminal, { desc = "Toggle Terminal" })
+map('n', '<leader>ty', toggle_terminal_vert, { desc = "Toggle Terminal (Vertical)" })
 
 local agentpicker_buf = nil
 local agentpicker_win = nil
