@@ -15,9 +15,28 @@ return {
 			"hrsh7th/cmp-nvim-lsp",
 		}
 	},
-	{ "challenger-deep-theme/vim", lazy = false },
+	{ "challenger-deep-theme/vim",    lazy = false },
+	{ "zenbones-theme/zenbones.nvim", lazy = false, dependencies = "rktjmp/lush.nvim" },
+	{
+		"f-person/auto-dark-mode.nvim",
+		opts = {
+			set_dark_mode = function()
+				vim.api.nvim_set_option_value("background", "dark", {})
+				vim.cmd("colorscheme challenger_deep")
+				vim.api.nvim_set_hl(0, "SnacksImageMath", { fg = "#CA91E1" })
+			end,
+			set_light_mode = function()
+				vim.api.nvim_set_option_value("background", "light", {})
+				vim.cmd("colorscheme zenbones")
+				vim.g.zenbones = { lightness = 'bright' }
+				vim.api.nvim_set_hl(0, "SnacksImageMath", { fg = "#000000" })
+			end,
+			update_interval = 3000,
+			fallback = "dark"
+		}
+	},
 	{ "neovim/nvim-lspconfig" },
-	{ "williamboman/mason.nvim",   config = true },
+	{ "williamboman/mason.nvim", config = true },
 	{
 		"nvim-mini/mini.pick", -- should be repo account
 		config = function()

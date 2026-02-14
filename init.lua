@@ -21,7 +21,7 @@ vim.o.splitbelow = true -- ^
 vim.g.augment_workspace_folders = { '~/Documents/random_programs/pvc_lastfm', '~/Documents/BoilerMap' }
 
 require("config.lazy")
-vim.cmd("colorscheme challenger_deep")
+
 require("transparent").setup({
 	extra_groups = {
 		"NormalFloat", -- plugins which have float panel such as Lazy, Mason, LspInfo
