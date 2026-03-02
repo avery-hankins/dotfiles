@@ -43,6 +43,7 @@ wk.add({
 })
 
 map('t', '<ESC>', '<C-\\><C-N>', { desc = "Escape terminal" })
+map('i', '<M-C-S-D-Space>', '<ESC><leader>') -- fix my typos
 
 -- Run/Execute Commands --
 map('n', '<leader>rr', ':<C-r>:<CR>', { desc = "Rerun last command" })
