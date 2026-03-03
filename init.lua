@@ -47,7 +47,7 @@ map('i', '<M-C-S-D-Space>', '<ESC><leader>') -- fix my typos
 
 -- Run/Execute Commands --
 map('n', '<leader>rr', ':<C-r>:<CR>', { desc = "Rerun last command" })
-map('n', '<leader>rp', ':!uv run %:p<CR>', { desc = "Python script (uv)" })
+map('n', '<leader>rp', ':!uv run "%:p"<CR>', { desc = "Python script (uv)" })
 map('n', '<leader>rb',
 	':30 vsplit<CR>:split<CR>:terminal<CR>acd ~/Documents/BoilerMap/src/frontend && npm start<CR><C-\\><C-N><C-w>k:terminal<CR>acd ~/Documents/BoilerMap/src/backend && npm start<CR><C-\\><C-N><C-w>h',
 	{ desc = "BoilerMap" })
