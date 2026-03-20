@@ -79,7 +79,8 @@ map('n', '<leader>cj', ':e /Users/averyhankins/.config/jj/config.toml<CR>', { de
 
 -- Misc. Commands --
 -- map('n', '<leader>o', ':update<CR> :source<CR>')
-map('n', '<leader>a', ':lua require(\'nvim-tree.api\').tree.toggle(false, true)<CR>', { desc = "Tree Toggle" })
+-- map('n', '<leader>a', ':lua require(\'nvim-tree.api\').tree.toggle(false, true)<CR>', { desc = "Tree Toggle" })
+map('n', '<leader>a', ":NvimTreeToggle<CR>", { desc = "Tree Toggle" })
 -- map('n', '<leader>z', ':NvimTreeFocus<CR>')
 map('n', '<leader>w', ':write<CR>')
 map('n', '<leader><leader>', ':write<CR>')
@@ -173,7 +174,7 @@ end, {})
 vim.api.nvim_create_autocmd("VimEnter", {
 	callback = function()
 		-- vim.cmd("NvimTreeOpen")
-		vim.cmd("lua require('nvim-tree.api').tree.toggle(false, true)")
+		-- vim.cmd("lua require('nvim-tree.api').tree.toggle(false, true)")
 
 		if vim.api.nvim_buf_get_name(0) == "" then
 			vim.cmd("NvimTreeFocus")
