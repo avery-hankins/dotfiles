@@ -15,11 +15,6 @@ vim.o.splitbelow = true -- ^
 -- TODO: typst shortuct for mat(delim: "[")
 -- TODO: git dotfiles
 
--- TODO: try out: opencode, droid, auggie, codex (can I even get this?)
--- TODO: configure Claude code more fully
-
-vim.g.augment_workspace_folders = { '~/Documents/random_programs/pvc_lastfm', '~/Documents/BoilerMap' }
-
 require("config.lazy")
 
 require("transparent").setup({
@@ -97,8 +92,6 @@ map('n', '<leader>e', ":Oil<CR>")
 
 map('n', '<leader>mf', vim.lsp.buf.format, { desc = "LSP Format" })
 map('n', '<leader>mh', ":nohlsearch<CR>", { desc = "Clear search highlighting" })
-map('n', '<leader>ma', function() vim.g.augment_disable_completions = not vim.g.augment_disable_completions end,
-	{ desc = "Toggle Augment completions" })
 
 -- Enable surrounding with dollar signs for LaTeX and Typst.
 vim.api.nvim_create_autocmd("FileType", {
@@ -108,14 +101,6 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.b.surround_36 = "$\r$"
 		-- % = 37 in ASCII
 		vim.b.surround_37 = "$ \r $"
-	end
-})
-
--- disable augment completions
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "typst", "tex", "plaintex", "md", "markdown", "mdx" },
-	callback = function()
-		vim.g.augment_disable_completions = true
 	end
 })
 

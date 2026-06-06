@@ -82,11 +82,9 @@ return {
 							end
 						end
 						local icon = require('nvim-web-devicons').get_icon(vim.fn.expand('%:t'), filetype, { default = true }) or ''
-						local auggie
-						if vim.g.augment_disable_completions then auggie = "󱙻" else auggie = "󱜙" end
 
-						local fileinfo = size > 0 and string.format('%s %s %s %s', icon, filetype, size_str, auggie) or
-								string.format('%s %s %s', icon, filetype, auggie)
+						local fileinfo = size > 0 and string.format('%s %s %s', icon, filetype, size_str) or
+								string.format('%s %s', icon, filetype)
 						-- local fileinfo      = MiniStatusline.section_fileinfo({ trunc_width = 120 })
 						local location = MiniStatusline.section_location({ trunc_width = 75 })
 						local search   = MiniStatusline.section_searchcount({ trunc_width = 75 })
@@ -193,7 +191,6 @@ return {
 		},
 		opts = {},
 	},
-	{ "augmentcode/augment.vim" },
 	{
 		"ThePrimeagen/99",
 		config = function()
