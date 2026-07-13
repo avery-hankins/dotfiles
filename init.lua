@@ -11,9 +11,7 @@ vim.o.winborder = "rounded"
 vim.o.splitright = true -- keep?
 vim.o.splitbelow = true -- ^
 
--- TODO: autofill surrounders, typing one $ does both
--- TODO: typst shortuct for mat(delim: "[")
--- TODO: git dotfiles
+-- TODO: tab complete
 
 require("config.lazy")
 

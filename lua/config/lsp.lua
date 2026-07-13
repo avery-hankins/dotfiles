@@ -7,19 +7,20 @@ require("mason-lspconfig").setup({
 	automatic_installation = true,
 })
 
--- Common on_attach and capabilities
-local on_attach = function(client, bufnr)
-	local opts = { buffer = bufnr, silent = true, noremap = true }
-	vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-	vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-end
+-- Keymaps for any attached LSP client
+vim.api.nvim_create_autocmd("LspAttach", {
+	callback = function(args)
+		local opts = { buffer = args.buf, silent = true, noremap = true }
+		vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+		vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+	end,
+})
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 
 --- Lua (Neovim) ---
 vim.lsp.config["lua_ls"] = {
 	cmd = { "lua-language-server" },
-	on_attach = on_attach,
 	capabilities = capabilities,
 	settings = {
 		Lua = {
@@ -36,13 +37,11 @@ vim.lsp.config["lua_ls"] = {
 
 --- Python ---
 vim.lsp.config["pyright"] = {
-	on_attach = on_attach,
 	capabilities = capabilities,
 }
 
 --- Typst ---
 vim.lsp.config["tinymist"] = {
-	on_attach = on_attach,
 	capabilities = capabilities,
 	settings = {
 		exportPdf = "onSave", -- optional tinymist setting
