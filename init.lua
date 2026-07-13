@@ -11,8 +11,6 @@ vim.o.winborder = "rounded"
 vim.o.splitright = true -- keep?
 vim.o.splitbelow = true -- ^
 
--- TODO: tab complete
-
 require("config.lazy")
 
 require("transparent").setup({

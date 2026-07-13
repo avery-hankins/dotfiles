@@ -82,9 +82,14 @@ return {
 							end
 						end
 						local icon = require('nvim-web-devicons').get_icon(vim.fn.expand('%:t'), filetype, { default = true }) or ''
+						local ai = ''
+						local neocodeium = package.loaded['neocodeium']
+						if neocodeium then
+							ai = neocodeium.get_status() == 0 and '󱜙' or '󱙻'
+						end
 
-						local fileinfo = size > 0 and string.format('%s %s %s', icon, filetype, size_str) or
-								string.format('%s %s', icon, filetype)
+						local fileinfo = size > 0 and string.format('%s %s %s %s', icon, filetype, size_str, ai) or
+								string.format('%s %s %s', icon, filetype, ai)
 						-- local fileinfo      = MiniStatusline.section_fileinfo({ trunc_width = 120 })
 						local location = MiniStatusline.section_location({ trunc_width = 75 })
 						local search   = MiniStatusline.section_searchcount({ trunc_width = 75 })
@@ -147,6 +152,57 @@ return {
 		},
 	},
 	{ "tpope/vim-surround" },
+	-- TODO switch to copilot.lua later via GitHub Education
+	{
+		"monkoose/neocodeium",
+		event = "VeryLazy",
+		config = function()
+			local neocodeium = require("neocodeium")
+			neocodeium.setup({
+				-- Server starts lazily on first opt-in
+				enabled = false,
+				-- Buffers are opt-in: everything stays off until opt-in
+				filter = function() return false end,
+				-- 0 = never send other open buffers as request context.
+				-- Raise (plugin default 10000) to trade privacy for
+				-- cross-file completions.
+				max_lines = 0,
+			})
+			local cmds = require("neocodeium.commands")
+
+			-- Files opted in this session, re-applied on reopen
+			local enabled_paths = {}
+			vim.keymap.set("n", "<leader>ma", function()
+				local path = vim.api.nvim_buf_get_name(0)
+				if vim.b.neocodeium_enabled then
+					cmds.disable_buffer()
+					enabled_paths[path] = nil
+				else
+					cmds.enable() -- starts server on first use
+					cmds.enable_buffer()
+					enabled_paths[path] = true
+				end
+				vim.cmd.redrawstatus()
+			end, { desc = "Toggle NeoCodeium completions (buffer)" })
+
+			vim.api.nvim_create_autocmd("BufReadPost", {
+				callback = function(args)
+					if enabled_paths[vim.api.nvim_buf_get_name(args.buf)] then
+						vim.b[args.buf].neocodeium_enabled = true
+					end
+				end,
+			})
+
+			vim.keymap.set("i", "<Tab>", function()
+				if neocodeium.visible() then
+					neocodeium.accept()
+					return ""
+				end
+				return "<Tab>"
+			end, { expr = true, silent = true })
+			vim.keymap.set("i", "<A-]>", neocodeium.cycle_or_complete)
+		end,
+	},
 	{
 		"nvim-treesitter/nvim-treesitter",
 		branch = 'main',
