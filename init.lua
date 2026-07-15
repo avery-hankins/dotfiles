@@ -11,6 +11,8 @@ vim.o.winborder = "rounded"
 vim.o.splitright = true -- keep?
 vim.o.splitbelow = true -- ^
 
+-- https://github.com/folke/sidekick.nvim to replace agent panel?
+
 require("config.lazy")
 
 require("transparent").setup({
@@ -101,6 +103,11 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.diagnostic.config({ virtual_text = true })
+
+-- Diagnostics navigation --
+map('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end, { desc = "Next diagnostic" })
+map('n', '[d', function() vim.diagnostic.jump({ count = -1, float = true }) end, { desc = "Prev diagnostic" })
+map('n', '<leader>x', vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
 --[[require("aerial").setup({
   -- optionally use on_attach to set keymaps when aerial has attached to a buffer
