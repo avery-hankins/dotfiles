@@ -375,5 +375,6 @@ return {
 		}
 	},
 	{ "sindrets/diffview.nvim" },
+	{ "HakonHarnes/img-clip.nvim" },
 	-- { "sheerun/vim-polyglot" },
 }

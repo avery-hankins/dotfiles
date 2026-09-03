@@ -83,7 +83,14 @@ map('n', '<leader>s', ':e #<CR>', { desc = "go back" })
 
 map({ 'n', 'v', 'x' }, '<leader>y', '"+y<CR>', { desc = "Clipboard yank" })
 map({ 'n', 'v', 'x' }, '<leader>d', '"+d<CR>', { desc = "Clipbard delete" })
-map({ 'n', 'v', 'x' }, '<leader>p', '"+p<CR>', { desc = "Clipbard paste" })
+-- map({ 'n', 'v', 'x' }, '<leader>p', '"+p<CR>', { desc = "Clipbard paste" })
+
+map({'n', 'v', 'x'}, "<leader>p", function()
+	local success = pcall(vim.cmd, 'normal! "+p')
+	if not success then
+		require("img-clip").paste_image()
+	end
+end, { desc = "Clipboard paste" })
 
 map('n', '<leader>f', ":Pick files<CR>")
 map('n', '<leader>e', ":Oil<CR>")
