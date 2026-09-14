@@ -127,6 +127,14 @@ map('n', '<leader>x', vim.diagnostic.open_float, { desc = "Line diagnostics" })
 -- You probably also want to set a keymap to toggle aerial
 vim.keymap.set("n", "<leader>a", "<cmd>AerialToggle!<CR>")]] --
 
+vim.api.nvim_create_autocmd("BufWritePre", {
+	pattern = "*",
+	callback = function()
+		vim.lsp.buf.format({ async = false })
+	end,
+})
+
+
 -- auto complete
 vim.api.nvim_create_autocmd('LspAttach', {
 	callback = function(ev)
