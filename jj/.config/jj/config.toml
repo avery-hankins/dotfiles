@@ -4,3 +4,34 @@
 name = "Avery Hankins"
 email = "164415993+avery-hankins@users.noreply.github.com"
 
+[revset-aliases]
+'closest_bookmark(to)' = 'heads(::to & bookmarks())'
+'branch_start(to)' = "heads(::to & trunk())+ & ::to"
+
+[aliases]
+c = ["commit"]
+tug = ["bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to", "@-"]
+yolo = ["util", "exec", "--", "bash", "-c", """
+jj commit && jj tug && jj git push
+"""]
+pr = ["util", "exec", "--", "bash", "-c", """
+gh pr create --head $(jj log -r 'closest_bookmark(@)' -T 'bookmarks' --no-graph | cut -d ' ' -f 1)
+"""]
+fetch-pr = ['util', 'exec', '--', 'bash', '-c', '''
+    set -e
+    [[ -n "$1" ]] || { echo "usage: jj fetch-pr <number>" >&2; exit 1; }
+    git fetch origin "+pull/$1/head:refs/remotes/origin/pr/$1"
+    jj git import
+    gh pr view "$1" --web
+''', '']
+collapse = ["squash", "-f", "branch_start(@)+::@", "-t", "branch_start(@)"]
+blame = ["file", "annotate"]
+
+[ui]
+default-command = "st"
+
+[[--scope]]
+--when.commands = ["diff", "show"]
+[--scope.ui]
+pager = "delta"
+diff-formatter = ":git"

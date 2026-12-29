@@ -63,13 +63,13 @@ map('n', '<leader>l', '<C-w>l', { desc = "Move Right" })
 -- Config Commands --
 -- TODO replace with better dotfiles support?
 -- -- TODO highlight TODO automatically?
-map('n', '<leader>cc', ':e /Users/averyhankins/.config/nvim/init.lua<CR>', { desc = "Neovim" })
-map('n', '<leader>cd', ':e oil:///Users/averyhankins/.config/nvim<CR>', { desc = "Neovim root dir" })
-map('n', '<leader>cp', ':e /Users/averyhankins/.config/nvim/lua/plugins/init.lua<CR>', { desc = "Nvim Plugins" })
-map('n', '<leader>cf', ':e /Users/averyhankins/.config/fish/config.fish<CR>', { desc = "fish" })
-map('n', '<leader>cg', ':e /Users/averyhankins/.config/ghostty/config<CR>', { desc = "Ghostty" })
-map('n', '<leader>ce', ':e /Users/averyhankins/.config/eutils/preferences.json<CR>', { desc = "Ghostty" })
-map('n', '<leader>cj', ':e /Users/averyhankins/.config/jj/config.toml<CR>', { desc = "jj" })
+map('n', '<leader>cc', ':e ~/.config/nvim/init.lua<CR>', { desc = "Neovim" })
+map('n', '<leader>cd', ':e oil://' .. vim.env.HOME .. '/.config/nvim<CR>', { desc = "Neovim root dir" })
+map('n', '<leader>cp', ':e ~/.config/nvim/lua/plugins/init.lua<CR>', { desc = "Nvim Plugins" })
+map('n', '<leader>cf', ':e ~/.config/fish/config.fish<CR>', { desc = "fish" })
+map('n', '<leader>cg', ':e ~/.config/ghostty/config<CR>', { desc = "Ghostty" })
+map('n', '<leader>ce', ':e ~/.config/eutils/preferences.json<CR>', { desc = "Ghostty" })
+map('n', '<leader>cj', ':e ~/.config/jj/config.toml<CR>', { desc = "jj" })
 
 -- Misc. Commands --
 -- map('n', '<leader>o', ':update<CR> :source<CR>')
