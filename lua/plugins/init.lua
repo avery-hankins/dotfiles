@@ -266,6 +266,7 @@ return {
 			_99.setup({
 				-- provider = _99.ClaudeCodeProvider,  -- default: OpenCodeProvider
 				provider = _99.Providers.ClaudeCodeProvider,
+				model = "sonnet",
 				logger = {
 					level = _99.DEBUG,
 					path = "/tmp/" .. basename .. ".99.debug",
