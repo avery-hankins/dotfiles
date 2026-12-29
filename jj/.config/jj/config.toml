@@ -1,0 +1,6 @@
+#:schema https://docs.jj-vcs.dev/latest/config-schema.json
+
+[user]
+name = "Avery Hankins"
+email = "164415993+avery-hankins@users.noreply.github.com"
+
