@@ -1,0 +1,23 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "cmd-k cmd-p": ["task::Spawn", { "task_name": "Typst: Open Preview (Helium)" }],
+      "cmd-shift-g": "git_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "vim_mode == helix_normal && !menu",
+    "bindings": {
+      "{": ["action::Sequence", ["vim::HelixCollapseSelection", "vim::ToggleVisual", "vim::StartOfParagraph", "vim::SwitchToHelixNormalMode"]],
+      "}": ["action::Sequence", ["vim::HelixCollapseSelection", "vim::ToggleVisual", "vim::EndOfParagraph", "vim::SwitchToHelixNormalMode"]]
+    }
+  },
+  {
+    "context": "vim_mode == helix_select && !menu",
+    "bindings": {
+      "{": "vim::StartOfParagraph",
+      "}": "vim::EndOfParagraph"
+    }
+  }
+]

@@ -8,6 +8,7 @@ ghostty/.config/ghostty/shaders/
 # machine-local state
 nix/.config/nix/result
 jj/.config/jj/repos/
+zed/.config/zed/prompts/*
 
 fish/.config/fish/fish_variables
 fish/.config/fish/completions/*
