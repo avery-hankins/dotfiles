@@ -69,7 +69,7 @@ end
 set -gx PATH /usr/local/mysql/bin $PATH
 set -gx PATH /Applications/Obsidian.app/Contents/MacOS/ $PATH
 
-export PATH="$HOME/.local/bin:$PATH"
+set -gx PATH "$HOME/.local/bin" $PATH
 
 pay-respects fish --alias | source
 
@@ -79,12 +79,7 @@ pay-respects fish --alias | source
 # This won't be added again if you remove it.
 source ~/.orbstack/shell/init2.fish 2>/dev/null || :
 
-# >>> coursier install directory >>>
 set -gx PATH "$PATH:$HOME/Library/Application Support/Coursier/bin"
-# <<< coursier install directory <<<
-
-# Added by Antigravity CLI installer
-set -gx PATH "$HOME/.local/bin" $PATH
 
 # BEGIN opam configuration
 # This is useful if you're using opam as it adds:
@@ -93,9 +88,6 @@ set -gx PATH "$HOME/.local/bin" $PATH
 # This section can be safely removed at any time if needed.
 test -r "$HOME/.opam/opam-init/init.fish" && source "$HOME/.opam/opam-init/init.fish" >/dev/null 2>/dev/null; or true
 # END opam configuration
-
-# Added by `rbenv init` on Mon May 19 12:01:22 PDT 2025
-status --is-interactive; and rbenv init - --no-rehash fish | source
 
 set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME
 set -gx PATH $HOME/.cabal/bin $PATH $HOME/.ghcup/bin # ghcup-env

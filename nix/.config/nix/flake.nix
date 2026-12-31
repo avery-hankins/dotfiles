@@ -8,14 +8,41 @@
       packages.aarch64-darwin.default = pkgs.buildEnv {
         name = "my-tools";
         paths = with pkgs; [
+          # nix-y stuff
           direnv
           nix-direnv
           nil
           nixd
-          omniwm
+
+          # terminal navigation tools
+          zoxide
+          bat
+          eza
+          fd
+          ripgrep
+          fzf
+          tlrc
           pay-respects
+
+          # general dev
+          neovim
+          helix
+          git
+          jujutsu
+          gh
+          delta
+
+          # other
+          omniwm
           typst
+          tinymist
           stow
+          uv
+          yt-dlp
+          ffmpeg
+          jq
+          fastfetch
+          wget
         ];
       };
     };
