@@ -73,6 +73,9 @@ set -gx PATH "$HOME/.local/bin" $PATH
 
 pay-respects fish --alias | source
 
+starship init fish | source
+enable_transience
+
 # Added by apps:
 
 # Added by OrbStack: command-line tools and integration

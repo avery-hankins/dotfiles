@@ -43,6 +43,7 @@
           jq
           fastfetch
           wget
+          starship
         ];
       };
     };
