@@ -23,14 +23,23 @@
           fzf
           tlrc
           pay-respects
+          yazi
 
           # general dev
           neovim
           helix
+          fish
           git
           jujutsu
           gh
           delta
+
+          # media utils
+          imagemagick
+          ghostscript   # lets magick read pdfs
+          poppler-utils # pdf utils
+          ffmpeg
+          yt-dlp
 
           # other
           omniwm
@@ -38,8 +47,6 @@
           tinymist
           stow
           uv
-          yt-dlp
-          ffmpeg
           jq
           fastfetch
           wget

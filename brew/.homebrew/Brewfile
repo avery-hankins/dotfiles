@@ -1,0 +1,39 @@
+# Agent orchestration platform
+cask "antigravity"
+# Multi-track audio editor and recorder
+cask "audacity"
+# Voice and text chat software
+cask "discord"
+# Offline voice-to-text dictation app with AI enhancement
+cask "fluidvoice"
+cask "font-ibm-plex"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Free and open-source image editor
+cask "gimp"
+# Graphically shows disk usage within a file system
+cask "grandperspective"
+# Open Source Multimedia Framework
+cask "gstreamer-runtime"
+# GPU-based terminal emulator
+cask "kitty"
+# Email client
+cask "microsoft-outlook"
+# Open-source DJ software
+cask "mixxx"
+# Reverse proxy, secure introspectable tunnels to localhost
+cask "ngrok"
+# Porting tool, to make Windows programs/games into native apps
+cask "sikarugir-app/sikarugir/sikarugir", trusted: true
+# PDF viewer designed for reading research papers and technical books
+cask "sioyek"
+# Team communication and collaboration software
+cask "slack"
+# Music streaming service
+cask "spotify"
+# Virtual machines UI using QEMU
+cask "utm"
+# Open-source version of the X.Org X Window System
+cask "xquartz"
+# Multiplayer code editor
+cask "zed"
